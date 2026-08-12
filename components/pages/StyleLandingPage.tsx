@@ -30,7 +30,7 @@ const StyleLandingPage: React.FC = () => {
       return <Navigate to="/404" replace />;
   }
 
-  // Dynamic Schema Construction with HowTo
+  // Dynamic Schema Construction with HowTo, FAQPage, and BreadcrumbList
   const schema = {
     "@context": "https://schema.org",
     "@graph": [
@@ -45,6 +45,34 @@ const StyleLandingPage: React.FC = () => {
             "price": "0",
             "priceCurrency": "USD"
         }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://handwrittensignaturegenerator.org"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": config.h1,
+            "item": `https://handwrittensignaturegenerator.org/style/${slug}`
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": config.faqs.map(faq => ({
+          "@type": "Question",
+          "name": faq.question,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": faq.answer.replace(/\*\*/g, '')
+          }
+        }))
       },
       {
         "@type": "HowTo",

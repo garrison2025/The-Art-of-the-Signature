@@ -6,7 +6,7 @@
     "excerpt": "In an era of automated text and sterile Helvetica, a personalized handwritten signature is the ultimate power move. Learn how to create one for free, understand the psychology behind it, and master the digital tools to implement it securely.",
     "date": "December 21, 2025",
     "readTime": "12 min read",
-    "coverImage": "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?q=80&w=2000&auto=format&fit=crop"
+    "coverImage": "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?q=80&w=1200&auto=format&fit=crop"
   },
   {
     "id": "2",
@@ -15,7 +15,7 @@
     "excerpt": "Confused by ESIGN, eIDAS, and cryptographic certificates? This guide demystifies the legal landscape of signatures in 2025. Learn when you can simply use an image, when you need a digital certificate, and how to combine them for the perfect workflow.",
     "date": "December 7, 2025",
     "readTime": "15 min read",
-    "coverImage": "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?q=80&w=2000&auto=format&fit=crop"
+    "coverImage": "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?q=80&w=1200&auto=format&fit=crop"
   },
   {
     "id": "3",
@@ -24,7 +24,7 @@
     "excerpt": "Your email signature is the most undervalued digital real estate you own. Stop using plain text or messy images. This guide covers the anatomy of a high-converting signature, mobile responsiveness, and how to use our free builder.",
     "date": "December 7, 2025",
     "readTime": "10 min read",
-    "coverImage": "https://images.unsplash.com/photo-1596524430615-b46475ddff6e?q=80&w=2000&auto=format&fit=crop"
+    "coverImage": "https://images.unsplash.com/photo-1596524430615-b46475ddff6e?q=80&w=1200&auto=format&fit=crop"
   },
   {
     "id": "4",
@@ -33,7 +33,7 @@
     "excerpt": "Stop printing and scanning! Learn the 4 best methods on how to add a signature in Word in 2026. From professional PNG insertion to digital certificates, we cover everything you need to know for signing documents electronically.",
     "date": "January 1, 2026",
     "readTime": "18 min read",
-    "coverImage": "https://images.unsplash.com/photo-1556740758-90de374c12ad?q=80&w=2000&auto=format&fit=crop"
+    "coverImage": "https://images.unsplash.com/photo-1556740758-90de374c12ad?q=80&w=1200&auto=format&fit=crop"
   },
   {
     "id": "5",
@@ -42,7 +42,7 @@
     "excerpt": "Looking for a step-by-step guide on how to insert a signature in Word? Discover the 4 most effective methods for 2026, including transparent images, digital lines, and drawing tools, to make your documents legally binding and professional.",
     "date": "January 1, 2026",
     "readTime": "20 min read",
-    "coverImage": "https://images.unsplash.com/photo-1586281380349-632531db7ed4?q=80&w=2000&auto=format&fit=crop"
+    "coverImage": "https://images.unsplash.com/photo-1586281380349-632531db7ed4?q=80&w=1200&auto=format&fit=crop"
   },
   {
     "id": "6",
@@ -51,6 +51,42 @@
     "excerpt": "Navigating the new features of Word 2026? Learn the definitive methods for adding a professional signature to your documents. From dragging transparent PNGs to using the advanced Draw tab, we cover every technique to make your paperwork official.",
     "date": "January 1, 2026",
     "readTime": "22 min read",
-    "coverImage": "https://images.unsplash.com/photo-1554224155-6726b3ff858f?q=80&w=2000&auto=format&fit=crop"
+    "coverImage": "https://images.unsplash.com/photo-1554224155-6726b3ff858f?q=80&w=1200&auto=format&fit=crop"
+  },
+  {
+    "id": "7",
+    "slug": "how-to-add-signature-in-google-docs",
+    "title": "How to Add a Signature in Google Docs? (4 Easy & Fast Methods)",
+    "excerpt": "Need to sign a Google Doc without leaving your browser? Discover 4 proven ways to insert a transparent handwritten signature into Google Docs using Google Drawings, SignCraft PNGs, and mobile drawing.",
+    "date": "February 12, 2026",
+    "readTime": "14 min read",
+    "coverImage": "https://images.unsplash.com/photo-1517842645767-c639042777db?q=80&w=1200&auto=format&fit=crop"
+  },
+  {
+    "id": "8",
+    "slug": "how-to-sign-a-pdf-online-free",
+    "title": "How to Sign a PDF Document Online for Free (No Software Download)",
+    "excerpt": "Learn how to sign PDF contracts, offer letters, and NDAs online in seconds. Compare direct browser PDF signing with SignCraft against costly Acrobat subscriptions.",
+    "date": "February 18, 2026",
+    "readTime": "16 min read",
+    "coverImage": "https://images.unsplash.com/photo-1568992687947-868a62a9f521?q=80&w=1200&auto=format&fit=crop"
+  },
+  {
+    "id": "9",
+    "slug": "how-to-create-email-signature-gmail-outlook",
+    "title": "How to Add a Handwritten Signature to Gmail & Outlook (Step-by-Step)",
+    "excerpt": "Transform your email footer with a realistic handwritten signature. Complete step-by-step tutorial for Gmail web, Outlook desktop, and mobile email apps.",
+    "date": "March 1, 2026",
+    "readTime": "12 min read",
+    "coverImage": "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=1200&auto=format&fit=crop"
+  },
+  {
+    "id": "10",
+    "slug": "signature-ideas-for-my-name-design-guide",
+    "title": "100+ Signature Ideas for Your Name: Design Guide & Style Gallery",
+    "excerpt": "Looking for signature inspiration? Explore 100+ signature ideas grouped by style—cursive, calligraphy, minimal, and CEO scribbles—to craft a distinct personal brand mark.",
+    "date": "March 5, 2026",
+    "readTime": "25 min read",
+    "coverImage": "https://images.unsplash.com/photo-1455390582262-044cdead277a?q=80&w=1200&auto=format&fit=crop"
   }
 ]

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="penGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#60a5fa"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+  </defs>
+  <!-- Background Card -->
+  <rect width="512" height="512" rx="128" fill="url(#bgGrad)"/>
+  
+  <!-- Stylized Cursive Signature 'S' and Nib -->
+  <path d="M 120 340 C 180 220, 280 220, 230 310 C 180 400, 320 400, 390 250" 
+        stroke="url(#penGrad)" stroke-width="36" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  
+  <!-- Signature Baseline -->
+  <path d="M 100 400 L 412 400" stroke="#475569" stroke-width="16" stroke-linecap="round" stroke-dasharray="24 16"/>
+  
+  <!-- Nib Tip Dot -->
+  <circle cx="390" cy="250" r="22" fill="#93c5fd"/>
+</svg>

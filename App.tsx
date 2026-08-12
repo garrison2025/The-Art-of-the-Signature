@@ -15,6 +15,23 @@ const BlogList = React.lazy(() => import('./components/pages/BlogList'));
 const BlogPost = React.lazy(() => import('./components/pages/BlogPost'));
 const NotFound = React.lazy(() => import('./components/pages/NotFound'));
 const StyleLandingPage = React.lazy(() => import('./components/pages/StyleLandingPage'));
+const FontGallery = React.lazy(() => import('./components/pages/FontGallery'));
+const EmailSignatureGenerator = React.lazy(() => import('./components/pages/EmailSignatureGenerator'));
+const TransparentSignaturePage = React.lazy(() => import('./components/pages/TransparentSignaturePage'));
+const SignatureIdeasPage = React.lazy(() => import('./components/pages/SignatureIdeasPage'));
+const SignaturePracticePage = React.lazy(() => import('./components/pages/SignaturePracticePage'));
+const PdfSignatureToolPage = React.lazy(() => import('./components/pages/PdfSignatureToolPage'));
+const HtmlSitemapPage = React.lazy(() => import('./components/pages/HtmlSitemapPage'));
+const DocuSignAlternativePage = React.lazy(() => import('./components/pages/DocuSignAlternativePage'));
+const EmailSignatureTemplatesPage = React.lazy(() => import('./components/pages/EmailSignatureTemplatesPage'));
+const SignatureForMyNamePage = React.lazy(() => import('./components/pages/SignatureForMyNamePage'));
+const LegalSignatureGeneratorPage = React.lazy(() => import('./components/pages/LegalSignatureGeneratorPage'));
+const PopularNamesSignaturesPage = React.lazy(() => import('./components/pages/PopularNamesSignaturesPage'));
+const MobilePdfSigningGuidePage = React.lazy(() => import('./components/pages/MobilePdfSigningGuidePage'));
+const GeneradorDeFirmasPage = React.lazy(() => import('./components/pages/GeneradorDeFirmasPage'));
+const PhotographySignaturePage = React.lazy(() => import('./components/pages/PhotographySignaturePage'));
+const CalligraphySignaturePage = React.lazy(() => import('./components/pages/CalligraphySignaturePage'));
+const InitialSignaturePage = React.lazy(() => import('./components/pages/InitialSignaturePage'));
 
 // Lazy load non-critical UI components
 const OnboardingTour = React.lazy(() => import('./components/OnboardingTour'));
@@ -80,6 +97,23 @@ function App() {
             <Route path="/blog" element={<BlogList />} />
             <Route path="/blog/:slug" element={<BlogPost />} />
             <Route path="/style/:slug" element={<StyleLandingPage />} />
+            <Route path="/fonts" element={<FontGallery />} />
+            <Route path="/email-signature-generator" element={<EmailSignatureGenerator />} />
+            <Route path="/transparent-signature-generator" element={<TransparentSignaturePage />} />
+            <Route path="/signature-ideas" element={<SignatureIdeasPage />} />
+            <Route path="/signature-practice-sheet" element={<SignaturePracticePage />} />
+            <Route path="/sign-pdf-online" element={<PdfSignatureToolPage />} />
+            <Route path="/docusign-alternative" element={<DocuSignAlternativePage />} />
+            <Route path="/email-signature-templates" element={<EmailSignatureTemplatesPage />} />
+            <Route path="/signature-for-my-name" element={<SignatureForMyNamePage />} />
+            <Route path="/legal-signature-generator" element={<LegalSignatureGeneratorPage />} />
+            <Route path="/popular-name-signatures" element={<PopularNamesSignaturesPage />} />
+            <Route path="/sign-pdf-iphone-mobile" element={<MobilePdfSigningGuidePage />} />
+            <Route path="/generador-de-firmas" element={<GeneradorDeFirmasPage />} />
+            <Route path="/photography-signature-generator" element={<PhotographySignaturePage />} />
+            <Route path="/calligraphy-signature-generator" element={<CalligraphySignaturePage />} />
+            <Route path="/initial-signature-generator" element={<InitialSignaturePage />} />
+            <Route path="/sitemap" element={<HtmlSitemapPage />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>

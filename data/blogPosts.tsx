@@ -904,6 +904,120 @@ const rawPosts = [
                 </p>
             </>
         )
+    },
+    {
+        id: '7',
+        content: (
+            <>
+                <p className="lead text-xl text-slate-600 dark:text-slate-300 mb-8 leading-relaxed">
+                    Google Docs is the world's most popular online word processor, but adding an authentic <strong>handwritten signature to Google Docs</strong> can feel tricky if you've never done it before.
+                </p>
+
+                <h2 className="text-3xl font-serif font-bold text-slate-900 dark:text-white mt-12 mb-6">Method 1: Use Google Drawing (Built-in Scribble)</h2>
+                <p className="mb-6">
+                    Google Docs includes an integrated drawing canvas that allows you to draw a quick signature directly inside your document.
+                </p>
+                <ol className="list-decimal pl-6 mb-8 space-y-3 text-slate-600 dark:text-slate-300">
+                    <li>Open your Google Doc and place your cursor where you want the signature to appear.</li>
+                    <li>Click <strong>Insert &gt; Drawing &gt; New</strong> in the top menu bar.</li>
+                    <li>In the Drawing window, select the line dropdown tool and pick <strong>Scribble</strong>.</li>
+                    <li>Use your mouse, trackpad, or stylus to draw your signature.</li>
+                    <li>Click <strong>Save and Close</strong>. The signature will appear in your document.</li>
+                </ol>
+
+                <h2 className="text-3xl font-serif font-bold text-slate-900 dark:text-white mt-12 mb-6">Method 2: Insert a Transparent SignCraft PNG (Professional Look)</h2>
+                <p className="mb-6">
+                    If drawing with a trackpad results in a shaky line, you can generate a crisp, vector-like handwritten signature using our free generator and insert it with a transparent background.
+                </p>
+                <ol className="list-decimal pl-6 mb-8 space-y-3 text-slate-600 dark:text-slate-300">
+                    <li>Generate a signature on our <Link to="/" className="text-blue-600 hover:underline">Handwritten Signature Generator</Link> and download the PNG asset.</li>
+                    <li>In Google Docs, click <strong>Insert &gt; Image &gt; Upload from computer</strong>.</li>
+                    <li>Select the downloaded PNG file.</li>
+                    <li>Click on the image, and set Text Wrapping to <strong>In front of text</strong> or <strong>Wrap text</strong> for seamless positioning over a signature line.</li>
+                </ol>
+
+                <h2 className="text-3xl font-serif font-bold text-slate-900 dark:text-white mt-12 mb-6">Method 3: Sign via Google Docs Mobile App</h2>
+                <p className="mb-6">
+                    On iOS or Android, you can open your Google Doc, tap the Edit pencil icon, and insert an image from your phone photo gallery where you previously captured your signature.
+                </p>
+            </>
+        )
+    },
+    {
+        id: '8',
+        content: (
+            <>
+                <p className="lead text-xl text-slate-600 dark:text-slate-300 mb-8 leading-relaxed">
+                    Signing PDF documents shouldn't require paying for expensive Adobe Acrobat Pro subscriptions or printing out pages just to sign and scan them back in.
+                </p>
+
+                <h2 className="text-3xl font-serif font-bold text-slate-900 dark:text-white mt-12 mb-6">Direct Browser PDF Signing (100% Client-Side Privacy)</h2>
+                <p className="mb-6">
+                    With modern web technologies, you can sign PDFs right inside your browser without uploading confidential files to external cloud servers.
+                </p>
+                <ul className="list-disc pl-6 mb-8 space-y-3 text-slate-600 dark:text-slate-300">
+                    <li><strong>No File Uploads:</strong> Your PDF remains completely on your local machine using client-side WebAssembly and PDF.js.</li>
+                    <li><strong>Multi-Page Support:</strong> Drag and place your signature onto any page, contract clause, or initial line.</li>
+                    <li><strong>Legal Binding:</strong> Satisfies ESIGN and eIDAS electronic signature standards for business agreements and employment paperwork.</li>
+                </ul>
+
+                <p className="mb-6">
+                    Try our built-in PDF Signer mode by clicking "Sign Document" in the main navigation.
+                </p>
+            </>
+        )
+    },
+    {
+        id: '9',
+        content: (
+            <>
+                <p className="lead text-xl text-slate-600 dark:text-slate-300 mb-8 leading-relaxed">
+                    A handwritten signature at the bottom of your emails adds warmth, authenticity, and high personal branding to every message you send.
+                </p>
+
+                <h2 className="text-3xl font-serif font-bold text-slate-900 dark:text-white mt-12 mb-6">How to Add Signature to Gmail</h2>
+                <ol className="list-decimal pl-6 mb-8 space-y-3 text-slate-600 dark:text-slate-300">
+                    <li>Open Gmail and click the <strong>Settings Gear &gt; See all settings</strong>.</li>
+                    <li>Scroll down to the <strong>Signature</strong> section in the General tab.</li>
+                    <li>Click <strong>Create new</strong> and enter your signature name.</li>
+                    <li>Click the <strong>Insert Image</strong> icon in the rich text editor bar and upload your transparent SignCraft PNG.</li>
+                    <li>Adjust the image display size to <em>Small</em> or <em>Medium</em> so it fits naturally.</li>
+                    <li>Save changes at the bottom of the page.</li>
+                </ol>
+
+                <h2 className="text-3xl font-serif font-bold text-slate-900 dark:text-white mt-12 mb-6">How to Add Signature in Microsoft Outlook</h2>
+                <ol className="list-decimal pl-6 mb-8 space-y-3 text-slate-600 dark:text-slate-300">
+                    <li>In Outlook, go to <strong>File &gt; Options &gt; Mail &gt; Signatures</strong>.</li>
+                    <li>Select <strong>New</strong>, type a signature name, then click the Image icon in the editor box.</li>
+                    <li>Insert your handwritten PNG signature, format your contact details alongside it, and click OK.</li>
+                </ol>
+            </>
+        )
+    },
+    {
+        id: '10',
+        content: (
+            <>
+                <p className="lead text-xl text-slate-600 dark:text-slate-300 mb-8 leading-relaxed">
+                    Stuck on how to design your own personal mark? Whether you're a CEO signing executive contracts, an artist watermarking photography, or just upgrading your personal brand, here are 100+ signature design ideas categorized by style.
+                </p>
+
+                <h2 className="text-3xl font-serif font-bold text-slate-900 dark:text-white mt-12 mb-6">1. The CEO Scribble (Fast & Executive)</h2>
+                <p className="mb-6">
+                    Executive signatures emphasize velocity and confidence. They usually feature an exaggerated first letter followed by a sleek horizontal stroke or loop. Check our <Link to="/style/autograph-maker" className="text-blue-600 hover:underline">Autograph Maker</Link> to generate fast executive styles.
+                </p>
+
+                <h2 className="text-3xl font-serif font-bold text-slate-900 dark:text-white mt-12 mb-6">2. The Formal Calligraphy Style</h2>
+                <p className="mb-6">
+                    Calligraphy signatures feature dramatic loops, high contrast stroke widths, and flowing flourishes. Ideal for wedding invitations, diploma certifications, and formal branding. Explore our <Link to="/style/calligraphy-signature-generator" className="text-blue-600 hover:underline">Calligraphy Generator</Link>.
+                </p>
+
+                <h2 className="text-3xl font-serif font-bold text-slate-900 dark:text-white mt-12 mb-6">3. Casual Cursive Flow</h2>
+                <p className="mb-6">
+                    Casual cursive signatures balance legibility with a relaxed, modern feel. Perfect for daily emails and team correspondence. Try our <Link to="/style/cursive-signature-generator" className="text-blue-600 hover:underline">Cursive Signature Generator</Link>.
+                </p>
+            </>
+        )
     }
 ];
 

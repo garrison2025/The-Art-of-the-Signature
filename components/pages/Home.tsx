@@ -1,19 +1,43 @@
-import React, { Suspense } from 'react';
-import { Star, PenTool, CheckCircle2, Loader2 } from 'lucide-react';
+import React, { Suspense, useState } from 'react';
+import { Star, PenTool, CheckCircle2, Loader2, Sparkles } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import Features from '../Features';
 import HowToUse from '../HowToUse';
 import FAQ from '../FAQ';
 import SEO from '../SEO';
+import SignatureStyleQuizModal from '../SignatureStyleQuizModal';
 
 // Lazy load the heavy interactive component
 const SignatureGenerator = React.lazy(() => import('../SignatureGenerator'));
 
 const Home: React.FC = () => {
-  // Enhanced Schema with @graph to include both SoftwareApplication and HowTo
+  const [isQuizOpen, setIsQuizOpen] = useState(false);
+  // Enhanced Schema with @graph to include SoftwareApplication, WebSite, Organization, and HowTo
   const schema = {
     "@context": "https://schema.org",
     "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://handwrittensignaturegenerator.org/#website",
+        "url": "https://handwrittensignaturegenerator.org",
+        "name": "SignCraft Handwritten Signature Generator",
+        "description": "Free handwritten signature generator. Create secure, transparent PNG signatures online.",
+        "publisher": {
+          "@id": "https://handwrittensignaturegenerator.org/#organization"
+        },
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": "https://handwrittensignaturegenerator.org/fonts?search={search_term_string}",
+          "query-input": "required name=search_term_string"
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://handwrittensignaturegenerator.org/#organization",
+        "name": "SignCraft",
+        "url": "https://handwrittensignaturegenerator.org",
+        "logo": "https://handwrittensignaturegenerator.org/icon-512.png"
+      },
       {
         "@type": "SoftwareApplication",
         "name": "SignCraft Handwritten Signature Generator",
@@ -75,6 +99,9 @@ const Home: React.FC = () => {
       { name: 'Handwriting', path: '/style/handwriting-signature-generator', desc: 'Natural pen-on-paper look' },
       { name: 'Cursive', path: '/style/cursive-signature-generator', desc: 'Flowing & professional' },
       { name: 'Calligraphy', path: '/style/calligraphy-signature-generator', desc: 'Elegant & formal' },
+      { name: 'Executive CEO', path: '/style/executive-signature-generator', desc: 'Authoritative & fast' },
+      { name: 'Cool Styles', path: '/style/cool-signature-generator', desc: 'Eye-catching & unique' },
+      { name: 'Initials & Monogram', path: '/style/initials-signature-generator', desc: 'Compact sign-offs' },
       { name: 'Wet Ink', path: '/style/wet-ink-signature-generator', desc: 'Realistic texture' },
       { name: 'Autograph', path: '/style/autograph-maker', desc: 'Unique personal mark' },
   ];
@@ -103,11 +130,23 @@ const Home: React.FC = () => {
           The Art of the <span className="italic text-slate-600 dark:text-slate-400 font-light" style={{ fontFamily: '"Playfair Display", serif', fontStyle: 'italic' }}>Signature</span>
         </h1>
         
-        <p className="max-w-2xl mx-auto text-slate-500 dark:text-slate-400 text-lg leading-relaxed mb-8 transition-colors">
+        <p className="max-w-2xl mx-auto text-slate-500 dark:text-slate-400 text-lg leading-relaxed mb-6 transition-colors">
           Create a professional digital mark with the most realistic <strong className="text-slate-700 dark:text-slate-200 font-medium">handwritten signature generator</strong>. 
           <span className="hidden md:inline"> Customize fonts, slant, and ink texture to design a signature that is uniquely yours.</span>
         </p>
+
+        <div className="flex justify-center mb-8">
+          <button
+            onClick={() => setIsQuizOpen(true)}
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-slate-900 hover:bg-slate-800 dark:bg-white dark:hover:bg-slate-100 text-white dark:text-slate-900 text-xs font-bold shadow-md transition-all hover:scale-105"
+          >
+            <Sparkles size={14} className="text-amber-400 dark:text-amber-600" />
+            Not sure which style fits you? Take 10-Sec Signature Style Quiz
+          </button>
+        </div>
       </div>
+
+      <SignatureStyleQuizModal isOpen={isQuizOpen} onClose={() => setIsQuizOpen(false)} />
 
       {/* Generator Tool - Lazy Loaded */}
       <div className="min-h-[600px]">

@@ -24,6 +24,8 @@ const Header: React.FC<HeaderProps> = ({ isDarkMode, toggleTheme }) => {
 
         <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600 dark:text-slate-400">
           <Link to="/" className="hover:text-slate-900 dark:hover:text-white transition-colors">Generator</Link>
+          <Link to="/fonts" className="hover:text-slate-900 dark:hover:text-white transition-colors">Signature Fonts</Link>
+          <Link to="/email-signature-generator" className="hover:text-slate-900 dark:hover:text-white transition-colors">Email Signature</Link>
           <Link to="/blog" className="hover:text-slate-900 dark:hover:text-white transition-colors">Blog</Link>
           <Link to="/about" className="hover:text-slate-900 dark:hover:text-white transition-colors">About Us</Link>
           <Link to="/contact" className="hover:text-slate-900 dark:hover:text-white transition-colors">Contact</Link>

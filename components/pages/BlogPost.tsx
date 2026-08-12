@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useRef } from 'react';
-import { Clock, Calendar, Facebook, Linkedin, Link as LinkIcon, PenTool, List, ArrowRight } from 'lucide-react';
+import { Clock, Calendar, Facebook, Linkedin, Link as LinkIcon, PenTool, List, ArrowRight, ShieldCheck, Award } from 'lucide-react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { BLOG_POSTS } from '../../data/blogPosts';
 import SEO from '../SEO';
@@ -125,15 +125,57 @@ const BlogPost: React.FC = () => {
 
   const articleSchema = {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": post.title,
-    "image": [post.coverImage],
-    "datePublished": post.date, 
-    "author": [{
-        "@type": "Organization",
-        "name": "SignCraft Team",
-        "url": "https://handwrittensignaturegenerator.org"
-    }]
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": post.title,
+        "description": post.excerpt,
+        "image": [post.coverImage],
+        "datePublished": post.date,
+        "dateModified": post.date,
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": `https://handwrittensignaturegenerator.org/blog/${post.slug}`
+        },
+        "author": {
+          "@type": "Person",
+          "name": "David Sterling",
+          "jobTitle": "Legal Tech & Digital Identity Specialist",
+          "url": "https://handwrittensignaturegenerator.org/about"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "SignCraft",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://handwrittensignaturegenerator.org/icon-512.png"
+          }
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://handwrittensignaturegenerator.org"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Blog",
+            "item": "https://handwrittensignaturegenerator.org/blog"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": post.title,
+            "item": `https://handwrittensignaturegenerator.org/blog/${post.slug}`
+          }
+        ]
+      }
+    ]
   };
 
   return (
@@ -273,6 +315,28 @@ const BlogPost: React.FC = () => {
                     prose-img:rounded-xl prose-img:shadow-md"
                 >
                     {post.content}
+                </div>
+
+                {/* E-E-A-T Author Bio & Legal Compliance Card */}
+                <div className="mt-12 p-6 md:p-8 bg-white dark:bg-slate-900 rounded-2xl border border-gray-200 dark:border-slate-800 shadow-sm flex flex-col md:flex-row gap-6 items-start">
+                    <div className="w-16 h-16 rounded-full bg-gradient-to-tr from-blue-600 to-indigo-600 text-white flex items-center justify-center font-bold text-xl flex-shrink-0 shadow-md">
+                        DS
+                    </div>
+                    <div className="flex-grow">
+                        <div className="flex flex-wrap items-center gap-2 mb-2">
+                            <h3 className="font-bold text-slate-900 dark:text-white text-lg">Written by David Sterling</h3>
+                            <span className="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-0.5 rounded-full bg-blue-50 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300">
+                                <Award size={12} /> Fact-Checked & Legal Review
+                            </span>
+                        </div>
+                        <p className="text-sm text-slate-600 dark:text-slate-400 mb-4 leading-relaxed">
+                            David is a Legal Technology & Digital Identity Specialist with over 10 years of experience in document authentication, ESIGN Act compliance, and electronic signature workflows.
+                        </p>
+                        <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 pt-3 border-t border-gray-100 dark:border-slate-800">
+                            <ShieldCheck size={14} className="text-emerald-500" />
+                            <span>100% Client-Side Private Signature Processing • ESIGN & eIDAS Guideline Compliant</span>
+                        </div>
+                    </div>
                 </div>
 
                 {/* Footer / CTA Block */}

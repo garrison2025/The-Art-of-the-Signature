@@ -103,5 +103,56 @@
                 "answer": "Try using our 'Draw' mode to experiment with fast, sweeping strokes, or pick a stylized font like **Dr Sugiyama** for a fast, celebrity-style look."
             }
         ]
+    },
+    "cool-signature-generator": {
+        "title": "Cool Signature Generator",
+        "description": "Create a cool, stylish signature for your name online for free. Stand out with unique cursive and calligraphic strokes.",
+        "h1": "Cool Signature Generator",
+        "intro": "Turn your name into a stylish, eye-catching signature mark in seconds.",
+        "defaultCategory": "Casual",
+        "faqs": [
+            {
+                "question": "How can I make my signature look cool and unique?",
+                "answer": "Focus on an exaggerated capital letter, experiment with slanting forward or backward, and add a quick flourish or underline at the end."
+            },
+            {
+                "question": "Which fonts make the coolest signatures?",
+                "answer": "Fonts like **Caveat**, **Reenie Beanie**, and **WindSong** give off an effortless, creative, and cool aesthetic."
+            }
+        ]
+    },
+    "executive-signature-generator": {
+        "title": "Executive & CEO Signature Generator",
+        "description": "Design an authoritative CEO signature for contracts, business agreements, and official documents. Free online executive signature maker.",
+        "h1": "Executive CEO Signature Generator",
+        "intro": "Project authority and confidence with a fast, professional executive signature.",
+        "defaultCategory": "CEO Scribble",
+        "faqs": [
+            {
+                "question": "What defines an Executive or CEO signature?",
+                "answer": "Executive signatures are typically fast, abstract, and confident. They feature sharp initial letter loops followed by swift, fluid line work."
+            },
+            {
+                "question": "Why do CEOs use abstract signatures?",
+                "answer": "CEOs sign hundreds of documents daily. Abstract signatures allow for rapid signing while maintaining a distinct, hard-to-forge personal mark."
+            }
+        ]
+    },
+    "initials-signature-generator": {
+        "title": "Initials & Monogram Signature Generator",
+        "description": "Design sleek initial signatures and monograms (e.g. J.S.) for fast document approvals and professional branding.",
+        "h1": "Initials & Monogram Signature Maker",
+        "intro": "Craft a compact, modern initial signature for quick sign-offs.",
+        "defaultCategory": "Handwriting",
+        "faqs": [
+            {
+                "question": "When should I use an initial signature instead of a full name signature?",
+                "answer": "Initial signatures are ideal for multi-page contract margins, quick internal memo approvals, watermarks, and mobile email footers."
+            },
+            {
+                "question": "Are initial signatures legally binding?",
+                "answer": "Yes, as long as the initial mark represents your intent to sign or acknowledge the document."
+            }
+        ]
     }
 }
