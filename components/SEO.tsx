@@ -22,10 +22,12 @@ const SEO: React.FC<SEOProps> = ({
 }) => {
   const siteName = 'SignCraft';
   const fullTitle = ignoreSiteName ? title : `${title} | ${siteName}`;
-  const currentUrl = canonicalUrl || typeof window !== 'undefined' ? window.location.href : '';
+  const path = typeof window !== 'undefined' ? window.location.pathname.replace(/\/+$/, '') || '/' : '/';
+  const currentUrl = canonicalUrl || 'https://handwrittensignaturegenerator.org' + path;
+  const language = new URL(currentUrl, 'https://handwrittensignaturegenerator.org').pathname.replace(/\/+$/, '') === '/generador-de-firmas' ? 'es' : 'en';
 
   return (
-    <Helmet>
+    <Helmet htmlAttributes={{ lang: language }}>
       {/* Standard Metadata */}
       <title>{fullTitle}</title>
       <meta name="description" content={description} />

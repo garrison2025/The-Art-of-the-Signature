@@ -173,12 +173,9 @@ routes.forEach(route => {
     html = html.replace('<html lang="en">', '<html lang="es">');
   }
 
-  // Inject Hreflang Tags
-  const hreflangTags = `
-  <link rel="alternate" hreflang="en" href="${canonicalUrl}" />
-  <link rel="alternate" hreflang="es" href="https://handwrittensignaturegenerator.org/generador-de-firmas" />
-  <link rel="alternate" hreflang="x-default" href="${canonicalUrl}" />
-  `;
+  // Do not declare language alternates for unrelated pages. The Spanish landing
+  // page currently previews a style and links to the English full generator.
+  // Keep it independently indexable until an equivalent translation exists.
 
   // Generate BreadcrumbList Schema for Google Search Console
   const breadcrumbName = route.path.replace(/^\/(blog\/|style\/)?/, '').replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase()) || 'Home';
@@ -203,12 +200,9 @@ routes.forEach(route => {
 
   const breadcrumbScript = `\n  <script type="application/ld+json">\n  ${JSON.stringify(breadcrumbSchema, null, 2)}\n  </script>`;
 
-  // Inject or Replace Canonical Link & Hreflang Tags & Breadcrumbs
-  if (html.includes('<link rel="canonical"')) {
-    html = html.replace(/<link rel="canonical" href=".*?" \/>/, `<link rel="canonical" href="${canonicalUrl}" />${hreflangTags}`);
-  } else {
-    html = html.replace('</head>', `  <link rel="canonical" href="${canonicalUrl}" />${hreflangTags}${breadcrumbScript}\n  </head>`);
-  }
+  // Replace the inherited home canonical; Helmet owns the static tag on hydration.
+  html = html.replace(/<link\s+rel="canonical"[^>]*>/gi, '');
+  html = html.replace('</head>', `  <link rel="canonical" href="${canonicalUrl}" data-rh="true" />${breadcrumbScript}\n  </head>`);
   
   fs.writeFileSync(path.join(routeDir, 'index.html'), html);
   console.log(`✅ Generated SEO page for ${route.path}`);
@@ -216,6 +210,7 @@ routes.forEach(route => {
 
 // Generate 404.html for static host fallback
 const fallback404Html = baseHtml
+  .replace(/<link\s+rel="canonical"[^>]*>/gi, '')
   .replace(/<title>.*?<\/title>/, '<title>Page Not Found | SignCraft</title>')
   .replace(/<meta name="description" content=".*?">/, '<meta name="description" content="The page you are looking for does not exist. Return to SignCraft homepage.">');
 fs.writeFileSync(path.join(distDir, '404.html'), fallback404Html);

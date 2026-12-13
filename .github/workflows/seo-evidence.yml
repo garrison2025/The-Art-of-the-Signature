@@ -29,6 +29,24 @@ jobs:
       - run: bun run build
       - name: Existing shared static audit (advisory)
         run: bun run audit:seo
+      - name: Inspect corrected canonical and language metadata
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          report = json.loads(Path("qa-seo/seo-static.json").read_text())
+          pages = {p["route"]: p for p in report["pages"]}
+          origin = "https://handwrittensignaturegenerator.org"
+          assert pages["/"]["canonical"] == [origin + "/"]
+          assert pages["/generador-de-firmas/"]["html_lang"] == "es"
+          assert not any(p["hreflang"] for p in pages.values()), "Unreviewed language alternate"
+          for route, p in pages.items():
+              if route == "/404.html":
+                  assert not p["canonical"], "404 inherited a canonical"
+              elif route != "/":
+                  assert p["canonical"] == [origin + route.rstrip("/")], route
+          print("Targeted canonical and language checks passed:", len(pages), "HTML files")
+          PY
       - name: Compare accepted baseline when present
         run: |
           if [ -f tests/seo-baseline.static.json ]; then
