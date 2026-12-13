@@ -7,7 +7,9 @@
     "dev": "vite",
     "build": "node scripts/generate-favicons.js && vite build && node scripts/generate-sitemap.js && node scripts/generate-seo-pages.js",
     "preview": "vite preview",
-    "sitemap": "node scripts/generate-sitemap.js"
+    "sitemap": "node scripts/generate-sitemap.js",
+    "audit:seo": "python3 tools/seo_audit.py --site-dir dist --base-url https://handwrittensignaturegenerator.org --output qa-seo/seo-static.json --fail-on never",
+    "audit:seo:drift": "python3 tools/seo_drift.py --baseline tests/seo-baseline.static.json --current qa-seo/seo-static.json --output qa-seo/seo-drift.json"
   },
   "dependencies": {
     "driver.js": "^1.3.1",
