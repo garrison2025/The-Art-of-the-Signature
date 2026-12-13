@@ -1,0 +1,698 @@
+{
+  "kind": "seo-static",
+  "base_url": "https://handwrittensignaturegenerator.org",
+  "pages_scanned": 42,
+  "summary": {
+    "error": 0,
+    "warning": 82,
+    "info": 41
+  },
+  "scope": "Reviewed core-field projection of actual static build audit, not a healthy release or deployed HTTP baseline. 41 content routes plus one 404 fallback file. Retains observed slashless canonicals and static scanner sitemap false values; directory-index slash convention and React links require separate live/rendered verification. Common shell H1 is observed, not rendered route content. Title, description and schema hash omitted; no actual indexation claim.",
+  "provenance": {
+    "source_run": 49095137981,
+    "artifact_id": 16668465933,
+    "entry": "seo-static.json",
+    "source_sha256": "7af812eba8536ef06ce58a84f7f7624ddacfa743c0dc27ec7d5ab72302beabab",
+    "source_git_blob": "0fe0b70d158b14705206f737cf519f60cd7b4c61",
+    "workflow_checkout_commit": "af068a87a44f03d83d501d412246640130f268d3",
+    "workflow_conclusion": "success",
+    "finding_counts": {
+      "ORPHAN_PAGE": 41,
+      "SITEMAP_PAGE_NOT_LISTED": 41,
+      "CANONICAL_NONSELF": 40,
+      "CANONICAL_COUNT": 1
+    }
+  },
+  "pages": [
+    {
+      "route": "/404.html",
+      "h1_count": 1,
+      "h1": [
+        "The Art of the Signature"
+      ],
+      "schema_count": 1,
+      "canonical": [],
+      "in_site_links": 1,
+      "robots_meta": [],
+      "html_lang": "en",
+      "hreflang": [],
+      "sitemap_listed": false
+    },
+    {
+      "route": "/about/",
+      "h1_count": 1,
+      "h1": [
+        "The Art of the Signature"
+      ],
+      "schema_count": 2,
+      "canonical": [
+        "https://handwrittensignaturegenerator.org/about"
+      ],
+      "in_site_links": 1,
+      "robots_meta": [],
+      "html_lang": "en",
+      "hreflang": [],
+      "sitemap_listed": false
+    },
+    {
+      "route": "/blog/electronic-vs-digital-signatures-legal-guide-2025/",
+      "h1_count": 1,
+      "h1": [
+        "The Art of the Signature"
+      ],
+      "schema_count": 2,
+      "canonical": [
+        "https://handwrittensignaturegenerator.org/blog/electronic-vs-digital-signatures-legal-guide-2025"
+      ],
+      "in_site_links": 1,
+      "robots_meta": [],
+      "html_lang": "en",
+      "hreflang": [],
+      "sitemap_listed": false
+    },
+    {
+      "route": "/blog/how-to-add-a-signature-to-a-word-document/",
+      "h1_count": 1,
+      "h1": [
+        "The Art of the Signature"
+      ],
+      "schema_count": 2,
+      "canonical": [
+        "https://handwrittensignaturegenerator.org/blog/how-to-add-a-signature-to-a-word-document"
+      ],
+      "in_site_links": 1,
+      "robots_meta": [],
+      "html_lang": "en",
+      "hreflang": [],
+      "sitemap_listed": false
+    },
+    {
+      "route": "/blog/how-to-add-signature-in-google-docs/",
+      "h1_count": 1,
+      "h1": [
+        "The Art of the Signature"
+      ],
+      "schema_count": 2,
+      "canonical": [
+        "https://handwrittensignaturegenerator.org/blog/how-to-add-signature-in-google-docs"
+      ],
+      "in_site_links": 1,
+      "robots_meta": [],
+      "html_lang": "en",
+      "hreflang": [],
+      "sitemap_listed": false
+    },
+    {
+      "route": "/blog/how-to-add-signature-in-word/",
+      "h1_count": 1,
+      "h1": [
+        "The Art of the Signature"
+      ],
+      "schema_count": 2,
+      "canonical": [
+        "https://handwrittensignaturegenerator.org/blog/how-to-add-signature-in-word"
+      ],
+      "in_site_links": 1,
+      "robots_meta": [],
+      "html_lang": "en",
+      "hreflang": [],
+      "sitemap_listed": false
+    },
+    {
+      "route": "/blog/how-to-create-email-signature-gmail-outlook/",
+      "h1_count": 1,
+      "h1": [
+        "The Art of the Signature"
+      ],
+      "schema_count": 2,
+      "canonical": [
+        "https://handwrittensignaturegenerator.org/blog/how-to-create-email-signature-gmail-outlook"
+      ],
+      "in_site_links": 1,
+      "robots_meta": [],
+      "html_lang": "en",
+      "hreflang": [],
+      "sitemap_listed": false
+    },
+    {
+      "route": "/blog/how-to-design-perfect-email-signature-2025/",
+      "h1_count": 1,
+      "h1": [
+        "The Art of the Signature"
+      ],
+      "schema_count": 2,
+      "canonical": [
+        "https://handwrittensignaturegenerator.org/blog/how-to-design-perfect-email-signature-2025"
+      ],
+      "in_site_links": 1,
+      "robots_meta": [],
+      "html_lang": "en",
+      "hreflang": [],
+      "sitemap_listed": false
+    },
+    {
+      "route": "/blog/how-to-insert-signature-in-word/",
+      "h1_count": 1,
+      "h1": [
+        "The Art of the Signature"
+      ],
+      "schema_count": 2,
+      "canonical": [
+        "https://handwrittensignaturegenerator.org/blog/how-to-insert-signature-in-word"
+      ],
+      "in_site_links": 1,
+      "robots_meta": [],
+      "html_lang": "en",
+      "hreflang": [],
+      "sitemap_listed": false
+    },
+    {
+      "route": "/blog/how-to-sign-a-pdf-online-free/",
+      "h1_count": 1,
+      "h1": [
+        "The Art of the Signature"
+      ],
+      "schema_count": 2,
+      "canonical": [
+        "https://handwrittensignaturegenerator.org/blog/how-to-sign-a-pdf-online-free"
+      ],
+      "in_site_links": 1,
+      "robots_meta": [],
+      "html_lang": "en",
+      "hreflang": [],
+      "sitemap_listed": false
+    },
+    {
+      "route": "/blog/",
+      "h1_count": 1,
+      "h1": [
+        "The Art of the Signature"
+      ],
+      "schema_count": 2,
+      "canonical": [
+        "https://handwrittensignaturegenerator.org/blog"
+      ],
+      "in_site_links": 1,
+      "robots_meta": [],
+      "html_lang": "en",
+      "hreflang": [],
+      "sitemap_listed": false
+    },
+    {
+      "route": "/blog/professional-handwritten-signature-guide-2025/",
+      "h1_count": 1,
+      "h1": [
+        "The Art of the Signature"
+      ],
+      "schema_count": 2,
+      "canonical": [
+        "https://handwrittensignaturegenerator.org/blog/professional-handwritten-signature-guide-2025"
+      ],
+      "in_site_links": 1,
+      "robots_meta": [],
+      "html_lang": "en",
+      "hreflang": [],
+      "sitemap_listed": false
+    },
+    {
+      "route": "/blog/signature-ideas-for-my-name-design-guide/",
+      "h1_count": 1,
+      "h1": [
+        "The Art of the Signature"
+      ],
+      "schema_count": 2,
+      "canonical": [
+        "https://handwrittensignaturegenerator.org/blog/signature-ideas-for-my-name-design-guide"
+      ],
+      "in_site_links": 1,
+      "robots_meta": [],
+      "html_lang": "en",
+      "hreflang": [],
+      "sitemap_listed": false
+    },
+    {
+      "route": "/calligraphy-signature-generator/",
+      "h1_count": 1,
+      "h1": [
+        "The Art of the Signature"
+      ],
+      "schema_count": 2,
+      "canonical": [
+        "https://handwrittensignaturegenerator.org/calligraphy-signature-generator"
+      ],
+      "in_site_links": 1,
+      "robots_meta": [],
+      "html_lang": "en",
+      "hreflang": [],
+      "sitemap_listed": false
+    },
+    {
+      "route": "/contact/",
+      "h1_count": 1,
+      "h1": [
+        "The Art of the Signature"
+      ],
+      "schema_count": 2,
+      "canonical": [
+        "https://handwrittensignaturegenerator.org/contact"
+      ],
+      "in_site_links": 1,
+      "robots_meta": [],
+      "html_lang": "en",
+      "hreflang": [],
+      "sitemap_listed": false
+    },
+    {
+      "route": "/docusign-alternative/",
+      "h1_count": 1,
+      "h1": [
+        "The Art of the Signature"
+      ],
+      "schema_count": 2,
+      "canonical": [
+        "https://handwrittensignaturegenerator.org/docusign-alternative"
+      ],
+      "in_site_links": 1,
+      "robots_meta": [],
+      "html_lang": "en",
+      "hreflang": [],
+      "sitemap_listed": false
+    },
+    {
+      "route": "/email-signature-generator/",
+      "h1_count": 1,
+      "h1": [
+        "The Art of the Signature"
+      ],
+      "schema_count": 2,
+      "canonical": [
+        "https://handwrittensignaturegenerator.org/email-signature-generator"
+      ],
+      "in_site_links": 1,
+      "robots_meta": [],
+      "html_lang": "en",
+      "hreflang": [],
+      "sitemap_listed": false
+    },
+    {
+      "route": "/email-signature-templates/",
+      "h1_count": 1,
+      "h1": [
+        "The Art of the Signature"
+      ],
+      "schema_count": 2,
+      "canonical": [
+        "https://handwrittensignaturegenerator.org/email-signature-templates"
+      ],
+      "in_site_links": 1,
+      "robots_meta": [],
+      "html_lang": "en",
+      "hreflang": [],
+      "sitemap_listed": false
+    },
+    {
+      "route": "/fonts/",
+      "h1_count": 1,
+      "h1": [
+        "The Art of the Signature"
+      ],
+      "schema_count": 2,
+      "canonical": [
+        "https://handwrittensignaturegenerator.org/fonts"
+      ],
+      "in_site_links": 1,
+      "robots_meta": [],
+      "html_lang": "en",
+      "hreflang": [],
+      "sitemap_listed": false
+    },
+    {
+      "route": "/generador-de-firmas/",
+      "h1_count": 1,
+      "h1": [
+        "The Art of the Signature"
+      ],
+      "schema_count": 2,
+      "canonical": [
+        "https://handwrittensignaturegenerator.org/generador-de-firmas"
+      ],
+      "in_site_links": 1,
+      "robots_meta": [],
+      "html_lang": "es",
+      "hreflang": [],
+      "sitemap_listed": false
+    },
+    {
+      "route": "/",
+      "h1_count": 1,
+      "h1": [
+        "The Art of the Signature"
+      ],
+      "schema_count": 1,
+      "canonical": [
+        "https://handwrittensignaturegenerator.org/"
+      ],
+      "in_site_links": 1,
+      "robots_meta": [],
+      "html_lang": "en",
+      "hreflang": [],
+      "sitemap_listed": true
+    },
+    {
+      "route": "/initial-signature-generator/",
+      "h1_count": 1,
+      "h1": [
+        "The Art of the Signature"
+      ],
+      "schema_count": 2,
+      "canonical": [
+        "https://handwrittensignaturegenerator.org/initial-signature-generator"
+      ],
+      "in_site_links": 1,
+      "robots_meta": [],
+      "html_lang": "en",
+      "hreflang": [],
+      "sitemap_listed": false
+    },
+    {
+      "route": "/legal-signature-generator/",
+      "h1_count": 1,
+      "h1": [
+        "The Art of the Signature"
+      ],
+      "schema_count": 2,
+      "canonical": [
+        "https://handwrittensignaturegenerator.org/legal-signature-generator"
+      ],
+      "in_site_links": 1,
+      "robots_meta": [],
+      "html_lang": "en",
+      "hreflang": [],
+      "sitemap_listed": false
+    },
+    {
+      "route": "/photography-signature-generator/",
+      "h1_count": 1,
+      "h1": [
+        "The Art of the Signature"
+      ],
+      "schema_count": 2,
+      "canonical": [
+        "https://handwrittensignaturegenerator.org/photography-signature-generator"
+      ],
+      "in_site_links": 1,
+      "robots_meta": [],
+      "html_lang": "en",
+      "hreflang": [],
+      "sitemap_listed": false
+    },
+    {
+      "route": "/popular-name-signatures/",
+      "h1_count": 1,
+      "h1": [
+        "The Art of the Signature"
+      ],
+      "schema_count": 2,
+      "canonical": [
+        "https://handwrittensignaturegenerator.org/popular-name-signatures"
+      ],
+      "in_site_links": 1,
+      "robots_meta": [],
+      "html_lang": "en",
+      "hreflang": [],
+      "sitemap_listed": false
+    },
+    {
+      "route": "/privacy/",
+      "h1_count": 1,
+      "h1": [
+        "The Art of the Signature"
+      ],
+      "schema_count": 2,
+      "canonical": [
+        "https://handwrittensignaturegenerator.org/privacy"
+      ],
+      "in_site_links": 1,
+      "robots_meta": [],
+      "html_lang": "en",
+      "hreflang": [],
+      "sitemap_listed": false
+    },
+    {
+      "route": "/sign-pdf-iphone-mobile/",
+      "h1_count": 1,
+      "h1": [
+        "The Art of the Signature"
+      ],
+      "schema_count": 2,
+      "canonical": [
+        "https://handwrittensignaturegenerator.org/sign-pdf-iphone-mobile"
+      ],
+      "in_site_links": 1,
+      "robots_meta": [],
+      "html_lang": "en",
+      "hreflang": [],
+      "sitemap_listed": false
+    },
+    {
+      "route": "/sign-pdf-online/",
+      "h1_count": 1,
+      "h1": [
+        "The Art of the Signature"
+      ],
+      "schema_count": 2,
+      "canonical": [
+        "https://handwrittensignaturegenerator.org/sign-pdf-online"
+      ],
+      "in_site_links": 1,
+      "robots_meta": [],
+      "html_lang": "en",
+      "hreflang": [],
+      "sitemap_listed": false
+    },
+    {
+      "route": "/signature-for-my-name/",
+      "h1_count": 1,
+      "h1": [
+        "The Art of the Signature"
+      ],
+      "schema_count": 2,
+      "canonical": [
+        "https://handwrittensignaturegenerator.org/signature-for-my-name"
+      ],
+      "in_site_links": 1,
+      "robots_meta": [],
+      "html_lang": "en",
+      "hreflang": [],
+      "sitemap_listed": false
+    },
+    {
+      "route": "/signature-ideas/",
+      "h1_count": 1,
+      "h1": [
+        "The Art of the Signature"
+      ],
+      "schema_count": 2,
+      "canonical": [
+        "https://handwrittensignaturegenerator.org/signature-ideas"
+      ],
+      "in_site_links": 1,
+      "robots_meta": [],
+      "html_lang": "en",
+      "hreflang": [],
+      "sitemap_listed": false
+    },
+    {
+      "route": "/signature-practice-sheet/",
+      "h1_count": 1,
+      "h1": [
+        "The Art of the Signature"
+      ],
+      "schema_count": 2,
+      "canonical": [
+        "https://handwrittensignaturegenerator.org/signature-practice-sheet"
+      ],
+      "in_site_links": 1,
+      "robots_meta": [],
+      "html_lang": "en",
+      "hreflang": [],
+      "sitemap_listed": false
+    },
+    {
+      "route": "/sitemap/",
+      "h1_count": 1,
+      "h1": [
+        "The Art of the Signature"
+      ],
+      "schema_count": 2,
+      "canonical": [
+        "https://handwrittensignaturegenerator.org/sitemap"
+      ],
+      "in_site_links": 1,
+      "robots_meta": [],
+      "html_lang": "en",
+      "hreflang": [],
+      "sitemap_listed": false
+    },
+    {
+      "route": "/style/autograph-maker/",
+      "h1_count": 1,
+      "h1": [
+        "The Art of the Signature"
+      ],
+      "schema_count": 2,
+      "canonical": [
+        "https://handwrittensignaturegenerator.org/style/autograph-maker"
+      ],
+      "in_site_links": 1,
+      "robots_meta": [],
+      "html_lang": "en",
+      "hreflang": [],
+      "sitemap_listed": false
+    },
+    {
+      "route": "/style/calligraphy-signature-generator/",
+      "h1_count": 1,
+      "h1": [
+        "The Art of the Signature"
+      ],
+      "schema_count": 2,
+      "canonical": [
+        "https://handwrittensignaturegenerator.org/style/calligraphy-signature-generator"
+      ],
+      "in_site_links": 1,
+      "robots_meta": [],
+      "html_lang": "en",
+      "hreflang": [],
+      "sitemap_listed": false
+    },
+    {
+      "route": "/style/cool-signature-generator/",
+      "h1_count": 1,
+      "h1": [
+        "The Art of the Signature"
+      ],
+      "schema_count": 2,
+      "canonical": [
+        "https://handwrittensignaturegenerator.org/style/cool-signature-generator"
+      ],
+      "in_site_links": 1,
+      "robots_meta": [],
+      "html_lang": "en",
+      "hreflang": [],
+      "sitemap_listed": false
+    },
+    {
+      "route": "/style/cursive-signature-generator/",
+      "h1_count": 1,
+      "h1": [
+        "The Art of the Signature"
+      ],
+      "schema_count": 2,
+      "canonical": [
+        "https://handwrittensignaturegenerator.org/style/cursive-signature-generator"
+      ],
+      "in_site_links": 1,
+      "robots_meta": [],
+      "html_lang": "en",
+      "hreflang": [],
+      "sitemap_listed": false
+    },
+    {
+      "route": "/style/executive-signature-generator/",
+      "h1_count": 1,
+      "h1": [
+        "The Art of the Signature"
+      ],
+      "schema_count": 2,
+      "canonical": [
+        "https://handwrittensignaturegenerator.org/style/executive-signature-generator"
+      ],
+      "in_site_links": 1,
+      "robots_meta": [],
+      "html_lang": "en",
+      "hreflang": [],
+      "sitemap_listed": false
+    },
+    {
+      "route": "/style/handwriting-signature-generator/",
+      "h1_count": 1,
+      "h1": [
+        "The Art of the Signature"
+      ],
+      "schema_count": 2,
+      "canonical": [
+        "https://handwrittensignaturegenerator.org/style/handwriting-signature-generator"
+      ],
+      "in_site_links": 1,
+      "robots_meta": [],
+      "html_lang": "en",
+      "hreflang": [],
+      "sitemap_listed": false
+    },
+    {
+      "route": "/style/initials-signature-generator/",
+      "h1_count": 1,
+      "h1": [
+        "The Art of the Signature"
+      ],
+      "schema_count": 2,
+      "canonical": [
+        "https://handwrittensignaturegenerator.org/style/initials-signature-generator"
+      ],
+      "in_site_links": 1,
+      "robots_meta": [],
+      "html_lang": "en",
+      "hreflang": [],
+      "sitemap_listed": false
+    },
+    {
+      "route": "/style/wet-ink-signature-generator/",
+      "h1_count": 1,
+      "h1": [
+        "The Art of the Signature"
+      ],
+      "schema_count": 2,
+      "canonical": [
+        "https://handwrittensignaturegenerator.org/style/wet-ink-signature-generator"
+      ],
+      "in_site_links": 1,
+      "robots_meta": [],
+      "html_lang": "en",
+      "hreflang": [],
+      "sitemap_listed": false
+    },
+    {
+      "route": "/terms/",
+      "h1_count": 1,
+      "h1": [
+        "The Art of the Signature"
+      ],
+      "schema_count": 2,
+      "canonical": [
+        "https://handwrittensignaturegenerator.org/terms"
+      ],
+      "in_site_links": 1,
+      "robots_meta": [],
+      "html_lang": "en",
+      "hreflang": [],
+      "sitemap_listed": false
+    },
+    {
+      "route": "/transparent-signature-generator/",
+      "h1_count": 1,
+      "h1": [
+        "The Art of the Signature"
+      ],
+      "schema_count": 2,
+      "canonical": [
+        "https://handwrittensignaturegenerator.org/transparent-signature-generator"
+      ],
+      "in_site_links": 1,
+      "robots_meta": [],
+      "html_lang": "en",
+      "hreflang": [],
+      "sitemap_listed": false
+    }
+  ]
+}
