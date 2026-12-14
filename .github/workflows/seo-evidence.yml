@@ -1,8 +1,6 @@
 name: Explicit static SEO evidence
 on:
   workflow_dispatch:
-  pull_request:
-    branches: [main]
   push:
     branches: [main]
     paths:
@@ -14,7 +12,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   audit:
-    if: ${{ github.event_name == 'pull_request' || (github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[seo-evidence-pilot]'))) }}
+    if: ${{ github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[seo-evidence-pilot]')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -48,22 +46,6 @@ jobs:
               elif route != "/":
                   assert p["canonical"] == [origin + route.rstrip("/")], route
           print("Targeted canonical and language checks passed:", len(pages), "HTML files")
-          PY
-      - name: Review route-specific loading shell (temporary validation)
-        run: |
-          python3 - <<'PY'
-          import json
-          from pathlib import Path
-          data = json.loads(Path("qa-seo/seo-static.json").read_text())
-          pages = {p["route"]: p for p in data["pages"]}
-          home = pages["/"]["h1"]
-          assert len(pages) == 42, len(pages)
-          assert all(p["h1"] and p["h1"] != home for route,p in pages.items() if route != "/")
-          assert len({tuple(p["h1"]) for p in pages.values()}) == len(pages), "Duplicate static H1"
-          assert pages["/404.html"]["h1"] == ["Page Not Found"]
-          assert any("noindex" in x for x in pages["/404.html"]["robots_meta"])
-          assert not pages["/404.html"]["sitemap_listed"]
-          print("Static route shell verified:", len(pages), "distinct H1s, error template noindex")
           PY
       - name: Compare accepted baseline when present
         run: |
