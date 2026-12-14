@@ -150,12 +150,27 @@ Object.entries(styleMetadata).forEach(([slug, data]) => {
     });
 });
 
+// Keep initial visible HTML specific to the real route while the React app loads.
+// This is a loading shell, not a claim of full server-side rendering.
+const escapeHtml = value => String(value).replace(/[&<>"']/g, char => ({
+  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+})[char]);
+function routeShell(html, heading, description) {
+  const h1 = /<h1 class="sh-h1">[\s\S]*?<\/h1>/;
+  const summary = /<p class="sh-p">[\s\S]*?<\/p>/;
+  if (!h1.test(html) || !summary.test(html)) throw new Error('Static route shell changed');
+  return html
+    .replace(/<div class="sh-badge">[\s\S]*?<\/div>/, '')
+    .replace(h1, () => '<h1 class="sh-h1">' + escapeHtml(heading) + '</h1>')
+    .replace(summary, () => '<p class="sh-p">' + escapeHtml(description) + '</p>');
+}
+
 routes.forEach(route => {
   const routeDir = path.join(distDir, route.path.substring(1)); // Remove leading slash
   fs.mkdirSync(routeDir, { recursive: true });
   const canonicalUrl = `https://handwrittensignaturegenerator.org${route.path}`;
   
-  let html = baseHtml;
+  let html = routeShell(baseHtml, route.title.replace(/\s*\|\s*SignCraft$/, ''), route.description);
   // Replace title
   html = html.replace(/<title>.*?<\/title>/, `<title>${route.title}</title>`);
   // Replace description
@@ -209,8 +224,9 @@ routes.forEach(route => {
 });
 
 // Generate 404.html for static host fallback
-const fallback404Html = baseHtml
+const fallback404Html = routeShell(baseHtml, 'Page Not Found', 'The page you are looking for does not exist. Return to SignCraft homepage.')
   .replace(/<link\s+rel="canonical"[^>]*>/gi, '')
+  .replace('</head>', '  <meta name="robots" content="noindex, follow" />\n</head>')
   .replace(/<title>.*?<\/title>/, '<title>Page Not Found | SignCraft</title>')
   .replace(/<meta name="description" content=".*?">/, '<meta name="description" content="The page you are looking for does not exist. Return to SignCraft homepage.">');
 fs.writeFileSync(path.join(distDir, '404.html'), fallback404Html);
