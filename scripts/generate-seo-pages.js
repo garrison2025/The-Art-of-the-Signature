@@ -165,6 +165,28 @@ function routeShell(html, heading, description) {
     .replace(summary, () => '<p class="sh-p">' + escapeHtml(description) + '</p>');
 }
 
+// Mirror the existing HTML sitemap in the visible initial shell, without
+// duplicating the React application or making a new indexable page.
+function navigationShell(html, current) {
+  const groups = [
+    { title: 'Signature tools', items: routes.filter(r => !r.path.startsWith('/blog') && !r.path.startsWith('/style/') && !['/about','/contact','/privacy','/terms','/sitemap','/generador-de-firmas'].includes(r.path)) },
+    { title: 'Signature styles', items: routes.filter(r => r.path.startsWith('/style/')) },
+    { title: 'Guides', items: routes.filter(r => r.path.startsWith('/blog/')) },
+    { title: 'Information', items: routes.filter(r => ['/about','/contact','/privacy','/terms','/blog','/generador-de-firmas'].includes(r.path)) }
+  ];
+  const anchor = r => '<li><a href="' + escapeHtml(r.path) + '">' + escapeHtml(r.title.replace(/\s*\|\s*SignCraft$/, '')) + '</a></li>';
+  const all = current === '/sitemap';
+  const links = all
+    ? groups.map(group => '<section><h2>' + group.title + '</h2><ul>' + group.items.map(anchor).join('') + '</ul></section>').join('')
+    : '<ul>' + (current === '/' ? ['/fonts','/signature-ideas','/sign-pdf-online','/email-signature-generator','/blog'] : current === '/generador-de-firmas' ? [] : current.startsWith('/blog/') ? ['/blog','/sign-pdf-online','/signature-ideas'] : ['/fonts','/signature-ideas','/blog']).filter(p => p !== current).map(p => routes.find(r => r.path === p)).filter(Boolean).map(anchor).join('') + '</ul>';
+  const spanish = current === '/generador-de-firmas';
+  const label = spanish ? 'Herramientas y guías (en inglés)' : 'Explore SignCraft';
+  const sitemapLabel = spanish ? 'Mapa del sitio (en inglés)' : 'All tools, styles and guides';
+  const nav = '<nav aria-label="' + label + '" style="max-width:72rem;margin:0 auto;padding:1.5rem;line-height:1.8;overflow-wrap:anywhere">' + (all ? links : '<h2>' + label + '</h2>' + links + '<p><a href="/sitemap">' + sitemapLabel + '</a></p>') + '</nav>';
+  if (!html.includes('</main>')) throw new Error('Static navigation insertion point missing');
+  return html.replace('</main>', () => nav + '</main>');
+}
+
 routes.forEach(route => {
   const routeDir = path.join(distDir, route.path.substring(1)); // Remove leading slash
   fs.mkdirSync(routeDir, { recursive: true });
@@ -219,9 +241,12 @@ routes.forEach(route => {
   html = html.replace(/<link\s+rel="canonical"[^>]*>/gi, '');
   html = html.replace('</head>', `  <link rel="canonical" href="${canonicalUrl}" data-rh="true" />${breadcrumbScript}\n  </head>`);
   
-  fs.writeFileSync(path.join(routeDir, 'index.html'), html);
+  fs.writeFileSync(path.join(routeDir, 'index.html'), navigationShell(html, route.path));
   console.log(`✅ Generated SEO page for ${route.path}`);
 });
+
+// The homepage links to the real, existing sitemap and core tools before JS loads.
+fs.writeFileSync(indexHtmlPath, navigationShell(baseHtml, '/'));
 
 // Generate 404.html for static host fallback
 const fallback404Html = routeShell(baseHtml, 'Page Not Found', 'The page you are looking for does not exist. Return to SignCraft homepage.')
