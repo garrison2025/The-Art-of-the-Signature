@@ -38,13 +38,13 @@ jobs:
           pages = {p["route"]: p for p in report["pages"]}
           origin = "https://handwrittensignaturegenerator.org"
           assert pages["/"]["canonical"] == [origin + "/"]
-          assert pages["/generador-de-firmas/"]["html_lang"] == "es"
+          assert pages["/generador-de-firmas"]["html_lang"] == "es"
           assert not any(p["hreflang"] for p in pages.values()), "Unreviewed language alternate"
           for route, p in pages.items():
               if route == "/404.html":
                   assert not p["canonical"], "404 inherited a canonical"
               elif route != "/":
-                  assert p["canonical"] == [origin + route.rstrip("/")], route
+                  assert p["canonical"] == [origin + route], route
           print("Targeted canonical and language checks passed:", len(pages), "HTML files")
           PY
       - name: Compare accepted baseline when present
