@@ -11,3 +11,7 @@ Fix the runtime canonical precedence bug; fallback to the owned origin plus path
 ## Explicit directory export review
 
 Existing public canonical and sitemap specify extensionless directory routes (without trailing slash). Adopt merged Starter PR #22 audit blob 6250cbb3aa9c95822d256de7ce0bbaf54dee4623. No URL migration, no change to generated public content, default routing or network requests. Existing baseline uses physical directory identifiers with trailing slash; the review must retain the actual new report and record the scope change before merging. Do not treat unmatched identifiers as lost pages. Temporary evidence output/PR trigger must be removed before merge.
+
+### Reviewed replacement baseline
+
+Actual successful CI job 151312901007, commit 6160fe22433e48a3f327026e7b8f74aecd35227c: 42 HTML files, zero errors, 43 warnings, 1 info items. Full findings retained. Prior baseline blob 5ae854d38c8974d3538f21133656d70fd8a4cff3 remains accessible in Git history. Every old route maps one-to-one to the new explicit directory-clean identifiers (only directory trailing slash removed; root and error template unchanged). This is an audit scope migration, not a public URL migration or assertion of redirects. The 41 orphan observations include 404 and reflect lack of static inbound links in the loading shells; client-side navigation needs independent verification. 404 is intentionally noindexed. No invented observations. Temporary export removed. Retain existing CI and original schedule; signature PR trigger temporary until final comparison validation.
