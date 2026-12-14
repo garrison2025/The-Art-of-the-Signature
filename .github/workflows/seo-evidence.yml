@@ -1,5 +1,10 @@
 name: Explicit static SEO evidence
 on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'tools/seo_audit.py'
+      - '.github/workflows/seo-evidence.yml'
   workflow_dispatch:
   push:
     branches: [main]
@@ -12,7 +17,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   audit:
-    if: ${{ github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[seo-evidence-pilot]')) }}
+    if: ${{ github.event_name == 'pull_request' || (github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[seo-evidence-pilot]'))) }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
