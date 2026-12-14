@@ -7,3 +7,7 @@ Canonical upstream files: `chenmu2024/Website-Starter-Standard` main, Git blobs 
 ## 2026-12-13 metadata corrections
 
 Fix the runtime canonical precedence bug; fallback to the owned origin plus pathname, excluding query/hash. Give the home HTML its own canonical and replace it on generated pages, not on the 404 shell. Static canonicals are Helmet-managed to prevent inherited duplicates. Remove blanket hreflang: the Spanish landing currently only previews a style and links to the English full tool; no equivalent localized cluster is established. Spanish route and language remain. Preserve the existing non-root slashless URL policy pending independent live redirect evidence; the shared static scanner maps directory index.html files to slash routes. Existing audit is advisory. Targeted checks run only in the explicit evidence workflow.
+
+## Explicit directory export review
+
+Existing public canonical and sitemap specify extensionless directory routes (without trailing slash). Adopt merged Starter PR #22 audit blob 6250cbb3aa9c95822d256de7ce0bbaf54dee4623. No URL migration, no change to generated public content, default routing or network requests. Existing baseline uses physical directory identifiers with trailing slash; the review must retain the actual new report and record the scope change before merging. Do not treat unmatched identifiers as lost pages. Temporary evidence output/PR trigger must be removed before merge.

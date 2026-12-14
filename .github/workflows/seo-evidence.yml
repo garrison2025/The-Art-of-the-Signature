@@ -1,6 +1,8 @@
 name: Explicit static SEO evidence
 on:
   workflow_dispatch:
+  pull_request:
+    branches: [main]
   push:
     branches: [main]
     paths:
@@ -12,7 +14,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   audit:
-    if: ${{ github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[seo-evidence-pilot]')) }}
+    if: ${{ github.event_name == 'pull_request' || (github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[seo-evidence-pilot]'))) }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -38,14 +40,27 @@ jobs:
           pages = {p["route"]: p for p in report["pages"]}
           origin = "https://handwrittensignaturegenerator.org"
           assert pages["/"]["canonical"] == [origin + "/"]
-          assert pages["/generador-de-firmas/"]["html_lang"] == "es"
+          assert pages["/generador-de-firmas"]["html_lang"] == "es"
           assert not any(p["hreflang"] for p in pages.values()), "Unreviewed language alternate"
           for route, p in pages.items():
               if route == "/404.html":
                   assert not p["canonical"], "404 inherited a canonical"
               elif route != "/":
-                  assert p["canonical"] == [origin + route.rstrip("/")], route
+                  assert p["canonical"] == [origin + route], route
           print("Targeted canonical and language checks passed:", len(pages), "HTML files")
+          PY
+      - name: Export actual route-layout review evidence (temporary)
+        if: success()
+        continue-on-error: true
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          data = json.loads(Path("qa-seo/seo-static.json").read_text(encoding="utf-8"))
+          raw = json.dumps(data, ensure_ascii=True, separators=(",", ":"))
+          for i in range(0, len(raw), 1200):
+              print("SEO_EVIDENCE_CHUNK:%06d:%s" % (i//1200, raw[i:i+1200]))
+          print("SEO_EVIDENCE_END:%d" % ((len(raw)+1199)//1200))
           PY
       - name: Compare accepted baseline when present
         run: |
